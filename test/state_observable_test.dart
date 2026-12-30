@@ -60,3 +60,18 @@ class Product {
 
   Product({required this.id, required this.name});
 }
+
+class ProductController extends StateObservable<BaseState> {
+  ProductController() : super(InitialState());
+
+  void getProducts() {
+    state = LoadingState();
+
+    state = SuccessState<List<Product>>(
+      data: [
+        Product(id: 1, name: 'Primeiro produto'),
+        Product(id: 2, name: 'Segundo produto'),
+      ],
+    );
+  }
+}
