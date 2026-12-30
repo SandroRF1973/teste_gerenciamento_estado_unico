@@ -13,5 +13,25 @@ void main() {
       // Assert
       expect(counterState.state, 1);
     });
+
+    test('Should execute StateObservable callback when we incrementCounter', () {
+      // Arrange
+      bool isCallbackExecuted = false;
+      final counterState = StateObservable(0);
+
+      // Act
+      void callback() {
+        isCallbackExecuted = true;
+      }
+
+      counterState.addListener(callback);
+
+      counterState.state++;
+
+      // Assert
+      expect(counterState.state, 1);
+
+      expect(isCallbackExecuted, true);
+    });
   });
 }
