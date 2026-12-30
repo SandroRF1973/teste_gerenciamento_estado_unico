@@ -33,6 +33,18 @@ void main() {
 
       expect(isCallbackExecuted, true);
     });
+
+    test('Should generate SuccessState when we call getProducts', () {
+      // Arrange
+      final ProductController productController = ProductController();
+      expect(productController.state, isA<InitialState>());
+
+      // Act
+      productController.getProducts();
+
+      // Assert
+      expect(productController.state, isA<SuccessState>());
+    });
   });
 }
 
