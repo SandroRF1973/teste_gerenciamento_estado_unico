@@ -42,6 +42,10 @@ class InitialState extends BaseState {}
 
 class LoadingState extends BaseState {}
 
-class SuccessState extends BaseState {}
+class SuccessState<T extends Object> extends BaseState {
+  final T data;
+
+  SuccessState({required this.data});
+}
 
 class ErrorState extends BaseState {}
