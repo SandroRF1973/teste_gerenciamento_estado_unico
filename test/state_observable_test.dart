@@ -48,4 +48,8 @@ class SuccessState<T extends Object> extends BaseState {
   SuccessState({required this.data});
 }
 
-class ErrorState extends BaseState {}
+class ErrorState extends BaseState {
+  final String message;
+
+  ErrorState({required this.message});
+}
